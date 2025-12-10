@@ -1,0 +1,25 @@
+<h1>{{ 'title' | mTranslate }}</h1>
+<h2>{{ 'subtitle' | mTranslate }}</h2>
+<div
+  #scrollDir="appCustomInfiniteScroll"
+  style="height: 400px; overflow: auto"
+  class="elements-container"
+  app-custom-infinite-scroll
+  [cardHeight]="40"
+  [itemsPerPage]="15"
+  [currentItems]="items().length"
+  [maxItems]="totalItems()"
+  [isLoading]="loading()"
+  [hasError]="error()"
+  [thresholdNumberItems]="5"
+  (newPageNeeded)="loadPage($event)">
+  @for (item of items(); track item.id) {
+    <div class="card">{{ item.title }}</div>
+  }
+
+  @if (loading()) {
+    @for (_ of [].constructor(scrollDir.skeletonCount()); track $index) {
+      <div class="skeleton">Loading...</div>
+    }
+  }
+</div>

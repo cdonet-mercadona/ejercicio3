@@ -1,0 +1,17 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 50%;
+  margin: auto;
+}
+.elements-container {
+  border: 1px solid lightgray;
+}
+.card {
+  height: 40px;
+}
+.skeleton {
+  height: 40px;
+  background-color: #d3d3d3;
+}
